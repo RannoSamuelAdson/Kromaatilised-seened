@@ -4,10 +4,11 @@ using UnityEngine;
 public class PoliceStateChaseDirect : PoliceState
 {
     // Does not care, only directly chases the player
-    public override Vector3 UpdateState(Player player, ArrayList polices, Police self)
+    public override void UpdateState(Player player, Police self)
     {
         Vector3 VecToPlayer = player.transform.position - self.transform.position;
 
-        return VecToPlayer;
+        Vector3 WalkDir = VecToPlayer.normalized;
+        self.transform.position += WalkDir * self.MoveSpeed * Time.deltaTime;
     }
 }
