@@ -8,6 +8,7 @@ public class ProgressBar : MonoBehaviour
 
     float maxProgress = 100f;
 
+
     Player player;
     void Start()
     {
