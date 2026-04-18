@@ -10,6 +10,10 @@ public class CameraMover : MonoBehaviour
     private void Start()
     {
         startVector = transform.position;
+        if (player == null) 
+        {
+            player = GameObject.FindAnyObjectByType<Player>();
+        }
     }
 
     // Update is called once per frame

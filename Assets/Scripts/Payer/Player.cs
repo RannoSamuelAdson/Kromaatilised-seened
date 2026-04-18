@@ -13,6 +13,7 @@ public class Player : MonoBehaviour
     void Update()
     {
         Movement();
+        
     }
 
 
@@ -37,10 +38,6 @@ public class Player : MonoBehaviour
             dir.x = -1;
         }
         gameObject.transform.position += new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed;
-        Debug.Log(dir);
     }
-
-
-
 
 }
