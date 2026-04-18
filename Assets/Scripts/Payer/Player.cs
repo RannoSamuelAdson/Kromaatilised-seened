@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,8 +20,8 @@ public class Player : MonoBehaviour
         Movement();
 
         progress = progress % 100;
-        progressText.text = progress.ToString();
-    }
+        progressText.text = Math.Round(progress, 1).ToString() + "%";
+    } 
 
 
     // player input movement
