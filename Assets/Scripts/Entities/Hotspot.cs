@@ -5,6 +5,7 @@ public class Hotspot : MonoBehaviour
 {
     public float WifiRange = 1.0f;
     public float MoveSpeed = 1f;
+    public GameObject WifiSphere;
 
     Player player;
     float moveSpeedCap = 1f;
@@ -18,12 +19,13 @@ public class Hotspot : MonoBehaviour
     void Start()
     {
         player = GameObject.FindWithTag("Player").GetComponent<Player>();
-        moveSpeedCap = MoveSpeed * 3f;
+        moveSpeedCap = MoveSpeed * 6f;
     }
 
     void Update()
     {
-        if (Vector3.Distance(transform.position, player.transform.position) < 5)
+        WifiSphere.transform.localScale = new Vector3(WifiRange, WifiRange, WifiRange);
+        if (Vector3.Distance(transform.position, player.transform.position) < WifiRange / 2)
         {
             player.progress += (10 * Time.deltaTime);
             timeSpentInRange++;
@@ -39,7 +41,7 @@ public class Hotspot : MonoBehaviour
             dir = player.transform.position - this.transform.position;
             dir.y = 0;
             dir = -(dir.normalized);
-            MoveSpeed = math.min(moveSpeedCap, MoveSpeed + 0.1f);
+            MoveSpeed = math.min(moveSpeedCap, MoveSpeed + 0.05f);
         }
 
         transform.position += dir * MoveSpeed * Time.deltaTime;
