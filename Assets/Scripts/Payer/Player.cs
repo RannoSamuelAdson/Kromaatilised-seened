@@ -1,9 +1,13 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
 
     public float MoveSpeed = 1.0f;
+    public int progress = 0;
+    public TextMeshProUGUI progressText;
 
 
     void Start()
@@ -31,10 +35,11 @@ public class Player : MonoBehaviour
         {
             dir.x = -1;
         }
-        float modifier = 0.01f;
-        dir *= modifier;
-        gameObject.transform.position += new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed;
+        gameObject.transform.position += new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed * Time.deltaTime;
         Debug.Log(dir);
+
+        progress = progress % 1000;
+        progressText.text = ((float)progress / 10f).ToString();
     }
 
 }
