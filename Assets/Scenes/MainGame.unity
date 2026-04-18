@@ -519,6 +519,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -25
       objectReference: {fileID: 0}
+    - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
+      propertyPath: audioManager
+      value: 
+      objectReference: {fileID: 1137814238}
+    - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
+      propertyPath: SuccessEndPanel
+      value: 
+      objectReference: {fileID: 449129085}
     - target: {fileID: 2645219667827073248, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -546,6 +554,22 @@ PrefabInstance:
     - target: {fileID: 3119211820632072382, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3313349039462159592, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1644272561, guid: c78af67f27e7c89489fed086f789aefd, type: 3}
+    - target: {fileID: 3313349039462159592, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3313349039462159592, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3313349039462159592, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
+      propertyPath: m_Color.r
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3419182671298530895, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: m_AnchorMax.y
@@ -990,7 +1014,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00bda0b353278b0458008104a197b303, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
-  _particleSystem: {fileID: 0}
   WifiRange: 5
   MoveSpeed: 1
   WifiSphere: {fileID: 1391927212}
@@ -1058,6 +1081,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: be4a9d4516c83094d8e533237475689c, type: 3}
   m_PrefabInstance: {fileID: 424496615}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &449129085 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3119211820632072382, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
+  m_PrefabInstance: {fileID: 230902399}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &909875897
 PrefabInstance:
@@ -1232,6 +1260,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 94cca6ffb243e3f4ab758986a534f1dc, type: 3}
+--- !u!114 &1137814238 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1764211708492849542, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
+  m_PrefabInstance: {fileID: 230902399}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f65c8f5fa5a436b4fb4174ae0a12f988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
 --- !u!1001 &1142237125
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1284,6 +1323,14 @@ PrefabInstance:
       propertyPath: MoveSpeed
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 7894216613759014221, guid: 4c0ecb17c4ab62549b6e68fc846c50eb, type: 3}
+      propertyPath: FailurePanel
+      value: 
+      objectReference: {fileID: 1964938161}
+    - target: {fileID: 7894216613759014221, guid: 4c0ecb17c4ab62549b6e68fc846c50eb, type: 3}
+      propertyPath: audioManager
+      value: 
+      objectReference: {fileID: 1137814238}
     - target: {fileID: 7894216613759014221, guid: 4c0ecb17c4ab62549b6e68fc846c50eb, type: 3}
       propertyPath: progressText
       value: 
@@ -1617,7 +1664,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00bda0b353278b0458008104a197b303, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
-  _particleSystem: {fileID: 0}
   WifiRange: 10
   MoveSpeed: 1
   WifiSphere: {fileID: 1552981055}
@@ -106751,6 +106797,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1964938161 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1157296501817460015, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
+  m_PrefabInstance: {fileID: 230902399}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1994114020
 GameObject:
   m_ObjectHideFlags: 0

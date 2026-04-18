@@ -9,6 +9,8 @@ public class Player : MonoBehaviour
     public float MoveSpeed = 1.0f;
     public float progress = 0;
     public int gamesDownloaded = 0;
+    public AudioManager audioManager;
+    public GameObject FailurePanel;
     
     public List<string> games = new List<string>();
 
@@ -50,6 +52,7 @@ public class Player : MonoBehaviour
             progress = 0;
             gamesDownloaded += 1;
             GameObject.FindWithTag("DownloadCanvas").GetComponent<DownloadProgress>().GameDownloadedPopup();
+            audioManager.PlaySucessfulDownloadSound();
         }
 
     }
@@ -60,6 +63,9 @@ public class Player : MonoBehaviour
         if (other.gameObject.tag == "Police")
         {
             Debug.Log("Bonk!");  
+            FailurePanel.SetActive(true);
+            audioManager.PlayFailedEndSounds();
+            Time.timeScale = 0f;
         }
     }
 

@@ -21,7 +21,7 @@ public class Police : MonoBehaviour
 
     PoliceState _policeState;
 
-    Player player;
+    public Player player;
     
 
 
