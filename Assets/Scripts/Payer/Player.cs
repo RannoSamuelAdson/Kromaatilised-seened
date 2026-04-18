@@ -9,19 +9,12 @@ public class Player : MonoBehaviour
     public float progress = 0;
     public TextMeshProUGUI progressText;
 
-    void Start()
-    {
-        
-    }
-
-    
+  
     void Update()
     {
         Movement();
-
-        progress = progress % 100;
-        progressText.text = Math.Round(progress, 1).ToString() + "%";
-    } 
+        UpdateProgress();
+    }
 
 
     // player input movement
@@ -47,14 +40,20 @@ public class Player : MonoBehaviour
         GetComponent<Rigidbody>().MovePosition(transform.position + new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed);
     }
 
+
+    void UpdateProgress() 
+    {
+        progress = progress % 100;
+        progressText.text = progress.ToString();
+    }
+
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag == "Police")
         {
             Debug.Log("Bonk!");  
         }
-
     }
-
 
 }
