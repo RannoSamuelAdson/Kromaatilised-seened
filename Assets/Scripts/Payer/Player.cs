@@ -2,9 +2,7 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-
-    public float MoveSpeed = 1.0f;
-
+    public float MoveSpeed = 0.01f;
 
     void Start()
     {
@@ -14,9 +12,16 @@ public class Player : MonoBehaviour
     
     void Update()
     {
-        // player input
+        Movement();
+    }
+
+
+    // player input movement
+    void Movement()
+    {
         Vector2 dir = new Vector2();
-        if (Input.GetKey(KeyCode.W)) {
+        if (Input.GetKey(KeyCode.W))
+        {
             dir.y = 1;
         }
         if (Input.GetKey(KeyCode.S))
@@ -31,10 +36,11 @@ public class Player : MonoBehaviour
         {
             dir.x = -1;
         }
-        float modifier = 0.01f;
-        dir *= modifier;
         gameObject.transform.position += new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed;
         Debug.Log(dir);
     }
+
+
+
 
 }

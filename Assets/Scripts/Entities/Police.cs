@@ -3,7 +3,7 @@ using UnityEngine;
 public class Police : MonoBehaviour
 {
     [SerializeField]
-    float MoveSpeed = 1.0f;
+    float MoveSpeed = 0.01f;
 
 
     Player player;
