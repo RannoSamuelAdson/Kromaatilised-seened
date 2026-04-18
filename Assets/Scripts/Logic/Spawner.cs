@@ -33,6 +33,4 @@ public class Spawner : MonoBehaviour
             Instantiate(HotspotObject, TargetPosition, new Quaternion(),HotspotHolder);
         }
     }
-
-
 }
