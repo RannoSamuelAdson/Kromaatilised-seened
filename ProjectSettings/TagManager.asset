@@ -8,6 +8,7 @@ TagManager:
   - Hotspot
   - Wall
   - DownloadCanvas
+  - EndContent
   layers:
   - Default
   - TransparentFX

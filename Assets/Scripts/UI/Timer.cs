@@ -27,6 +27,8 @@ public class Timer : MonoBehaviour
     {
         EndPanel.SetActive(true);
 
+        GameObject.FindWithTag("EndContent").GetComponent<EndContentGenerator>().GenerateEndContent();
+
         // Pause or resume the game
         Time.timeScale = 0f;
     }
@@ -47,6 +49,7 @@ public class Timer : MonoBehaviour
                 ActivateEndPanel();
                 OnTimerEnd?.Invoke();
                 gameTimer = initialTime + 1f;
+                timerActive = false;
             }
         }
     }

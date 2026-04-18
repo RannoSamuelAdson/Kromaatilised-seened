@@ -10,7 +10,11 @@ public class DownloadedPopup : MonoBehaviour
     void Start()
     {
         textObject = GetComponentInParent<TextMeshProUGUI>();
-        textObject.text = games[Random.Range(0, games.Length)] + " pirated!";
+        int gameIdx = Random.Range(0, games.Length);
+
+        textObject.text = games[gameIdx] + " pirated!";
+
+        GameObject.FindWithTag("Player").GetComponent<Player>().games.Add(games[gameIdx]);
     }
 
     // Update is called once per frame

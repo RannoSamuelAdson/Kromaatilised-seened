@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,7 +9,9 @@ public class Player : MonoBehaviour
     public float MoveSpeed = 1.0f;
     public float progress = 0;
     public int gamesDownloaded = 0;
-  
+    
+    public List<string> games = new List<string>();
+
     void Update()
     {
         Movement();
