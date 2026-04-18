@@ -21,7 +21,6 @@ public class Police : MonoBehaviour
 
     PoliceState _policeState;
 
-    ;
     Player player;
     
 
@@ -32,7 +31,6 @@ public class Police : MonoBehaviour
 
         if (type == PoliceType.Chase)
         {
-            
             _policeState = new PoliceStateChaseDirect();
         }
         if (type == PoliceType.Cutoff)
