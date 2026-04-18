@@ -3,49 +3,99 @@ using UnityEngine;
 
 public class Hotspot : MonoBehaviour
 {
+    public enum HotspotType
+    {
+        Person,
+        WifiTower,
+    }
+
+
     public float WifiRange = 1.0f;
     public float MoveSpeed = 1f;
     public GameObject WifiSphere;
+    public HotspotType type = HotspotType.Person;
+    public int maxTimeSpentInRange = 3;
+    public int maxTimeSpentInRange2 = 8;
+
 
     Player player;
     float moveSpeedCap = 1f;
 
-    int timeSpentInRange = 0;
-
-    int timer = 0;
+    float timer = 0;
+    float timeSpentInRange = 0;
+    bool finalState = false;
+    
     Vector3 dir = Vector3.zero;
     Vector3 newDir = Vector3.zero;
 
     void Start()
     {
         player = GameObject.FindWithTag("Player").GetComponent<Player>();
+        dir = (new Vector3(UnityEngine.Random.Range(-1f, 1f), 0, UnityEngine.Random.Range(-1f, 1f))).normalized;
         moveSpeedCap = MoveSpeed * 6f;
+        WifiSphere.transform.localScale = new Vector3(WifiRange, WifiRange, WifiRange);
     }
 
     void Update()
     {
-        WifiSphere.transform.localScale = new Vector3(WifiRange, WifiRange, WifiRange);
+        timer += Time.deltaTime; //This counts down in seconds!!!!!!!!
+
+        //Raise player progress and time spent in range when player is in range
         if (Vector3.Distance(transform.position, player.transform.position) < WifiRange / 2)
         {
             player.progress += (10 * Time.deltaTime);
-            timeSpentInRange++;
+            timeSpentInRange += Time.deltaTime;
         }
 
-        if (timer == 0)
+        switch (type)
+        {
+            case HotspotType.Person:
+                PersonUpdate();
+                break;
+            case HotspotType.WifiTower:
+                StationaryUpdate();
+                break;
+            default:
+                PersonUpdate();
+                break;
+        }
+    }
+
+    void PersonUpdate()
+    {
+        //Pick a new direction randomly ever so often
+        if (timer >= 2 && !finalState)
         {
             newDir = (new Vector3(UnityEngine.Random.Range(-1f, 1f), 0, UnityEngine.Random.Range(-1f, 1f))).normalized;
+            timer = 0;
         }
+
         dir = (0.995f * dir + 0.005f * newDir).normalized;
-        if (timeSpentInRange >= 1000)
+
+        //Override dir if spent long enough in range
+        if (timeSpentInRange >= maxTimeSpentInRange && timeSpentInRange < maxTimeSpentInRange2)
         {
             dir = player.transform.position - this.transform.position;
             dir.y = 0;
             dir = -(dir.normalized);
-            MoveSpeed = math.min(moveSpeedCap, MoveSpeed + 0.05f);
+            MoveSpeed = math.min(moveSpeedCap, MoveSpeed + 2 * Time.deltaTime);
+        }
+        else if (timeSpentInRange >= maxTimeSpentInRange2) //After even longer just run away in a single direction
+        {
+            finalState = true;
+            MoveSpeed = math.min(moveSpeedCap * 1.2f, MoveSpeed + 2 * Time.deltaTime);
         }
 
         transform.position += dir * MoveSpeed * Time.deltaTime;
+    }
 
-        timer = (timer + 1) % 500;
+    void StationaryUpdate()
+    {
+        if (timeSpentInRange >= maxTimeSpentInRange && !finalState)
+        {
+            WifiRange = 0;
+            WifiSphere.transform.localScale = Vector3.zero;
+            finalState = true;
+        }
     }
 }
