@@ -9,14 +9,12 @@ public class Hotspot : MonoBehaviour
         WifiTower,
     }
 
-
     public float WifiRange = 1.0f;
     public float MoveSpeed = 1f;
     public GameObject WifiSphere;
     public HotspotType type = HotspotType.Person;
     public int maxTimeSpentInRange = 3;
     public int maxTimeSpentInRange2 = 8;
-
 
     Player player;
     float moveSpeedCap = 1f;
@@ -31,7 +29,10 @@ public class Hotspot : MonoBehaviour
     void Start()
     {
         player = GameObject.FindWithTag("Player").GetComponent<Player>();
-        dir = (new Vector3(UnityEngine.Random.Range(-1f, 1f), 0, UnityEngine.Random.Range(-1f, 1f))).normalized;
+        if (type == HotspotType.Person)
+        {
+            dir = (new Vector3(UnityEngine.Random.Range(-1f, 1f), 0, UnityEngine.Random.Range(-1f, 1f))).normalized;
+        }
         moveSpeedCap = MoveSpeed * 6f;
         WifiSphere.transform.localScale = new Vector3(WifiRange, WifiRange, WifiRange);
     }
@@ -56,7 +57,6 @@ public class Hotspot : MonoBehaviour
                 StationaryUpdate();
                 break;
             default:
-                PersonUpdate();
                 break;
         }
     }
