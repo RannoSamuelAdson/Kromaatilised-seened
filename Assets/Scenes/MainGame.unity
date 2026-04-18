@@ -251,6 +251,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1975521100655208606, guid: cac372588bd2814488cff9fa47676a77, type: 3}
   m_PrefabInstance: {fileID: 590466336641565320}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &249648544 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6441411753949816100, guid: cac372588bd2814488cff9fa47676a77, type: 3}
+  m_PrefabInstance: {fileID: 590466336641565320}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &393093187 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 124363931061689739, guid: cac372588bd2814488cff9fa47676a77, type: 3}
@@ -270,6 +275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
   WifiRange: 1
   MoveSpeed: 1
+  WifiSphere: {fileID: 249648544}
 --- !u!1 &458267661
 GameObject:
   m_ObjectHideFlags: 0
