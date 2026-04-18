@@ -13,11 +13,5 @@ public class MenuOpenButton : MonoBehaviour
         Time.timeScale = isActive ? 0f : 1f;
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            Toggle();
-        }
-    }
+
 }

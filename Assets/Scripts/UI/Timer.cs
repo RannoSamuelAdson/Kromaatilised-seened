@@ -11,6 +11,7 @@ public class Timer : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI timerText;
     public static event Action OnTimerEnd;
+    public GameObject EndPanel;
 
     // timer will count down time from a specified amount. when game is paused it shall not count time because why would it.
     // when timer runs 0 it will send an action saying everything is over we are all dead
@@ -22,7 +23,13 @@ public class Timer : MonoBehaviour
     private GameState gameState;
 
 
+    public void ActivateEndPanel()
+    {
+        EndPanel.SetActive(true);
 
+        // Pause or resume the game
+        Time.timeScale = 0f;
+    }
     private void ResetTimer(bool finished)
     {
         if (finished)
@@ -37,6 +44,7 @@ public class Timer : MonoBehaviour
             UpdateTimerDisplay(gameTimer);
             if (gameTimer <= 0f)
             {
+                ActivateEndPanel();
                 OnTimerEnd?.Invoke();
                 gameTimer = initialTime + 1f;
             }
