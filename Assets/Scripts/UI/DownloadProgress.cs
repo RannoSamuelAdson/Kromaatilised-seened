@@ -1,13 +1,14 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ProgressBar : MonoBehaviour
+public class DownloadProgress : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public Scrollbar bar;
+    public TextMeshProUGUI percent;
 
     float maxProgress = 100f;
-
 
     Player player;
     void Start()
@@ -19,5 +20,6 @@ public class ProgressBar : MonoBehaviour
     void Update()
     {
         bar.size = player.progress / maxProgress;
+        percent.text = player.progress.ToString() + "%";
     }
 }

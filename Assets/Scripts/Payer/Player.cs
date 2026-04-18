@@ -7,8 +7,7 @@ public class Player : MonoBehaviour
 {
     public float MoveSpeed = 1.0f;
     public float progress = 0;
-    public TextMeshProUGUI progressText;
-
+    public int gamesDownloaded = 0;
   
     void Update()
     {
@@ -43,8 +42,12 @@ public class Player : MonoBehaviour
 
     void UpdateProgress() 
     {
-        progress = progress % 100;
-        progressText.text = progress.ToString();
+        if (progress > 100)
+        {
+            progress = 0;
+            gamesDownloaded += 1;
+        }
+
     }
 
 
