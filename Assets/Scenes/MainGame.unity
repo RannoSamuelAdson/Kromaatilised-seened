@@ -990,6 +990,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00bda0b353278b0458008104a197b303, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
+  _particleSystem: {fileID: 0}
   WifiRange: 5
   MoveSpeed: 1
   WifiSphere: {fileID: 1391927212}
@@ -1616,6 +1617,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00bda0b353278b0458008104a197b303, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
+  _particleSystem: {fileID: 0}
   WifiRange: 10
   MoveSpeed: 1
   WifiSphere: {fileID: 1552981055}
@@ -106806,7 +106808,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1975521100655208606, guid: cac372588bd2814488cff9fa47676a77, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.78
+      value: 7.77
       objectReference: {fileID: 0}
     - target: {fileID: 1975521100655208606, guid: cac372588bd2814488cff9fa47676a77, type: 3}
       propertyPath: m_LocalPosition.y

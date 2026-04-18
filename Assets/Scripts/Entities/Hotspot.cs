@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class Hotspot : MonoBehaviour
 {
+
+    ParticleSystem _particleSystem;
     public enum HotspotType
     {
         Person,
@@ -35,6 +37,17 @@ public class Hotspot : MonoBehaviour
         }
         moveSpeedCap = MoveSpeed * 6f;
         WifiSphere.transform.localScale = new Vector3(WifiRange, WifiRange, WifiRange);
+
+        
+        _particleSystem = GetComponent<ParticleSystem>();
+        var animCurve = new AnimationCurve();
+        animCurve.AddKey(0f, 0f);
+        animCurve.AddKey(1f, WifiRange);
+        var sizeOverLife = _particleSystem.sizeOverLifetime;
+
+        sizeOverLife.size = new ParticleSystem.MinMaxCurve(1f, animCurve);
+        
+
     }
 
     void Update()
