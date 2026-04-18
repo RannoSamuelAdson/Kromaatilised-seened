@@ -57,7 +57,6 @@ public class Hotspot : MonoBehaviour
                 StationaryUpdate();
                 break;
             default:
-                PersonUpdate();
                 break;
         }
     }
