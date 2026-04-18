@@ -6,10 +6,16 @@ public class MenuOverlay : MonoBehaviour
 {
 
     public GameObject SettingsPanel;
+    public GameObject CreditsPanel;
     public void ToggleSettings()
     {
         bool isActive = !SettingsPanel.activeSelf;
         SettingsPanel.SetActive(isActive);
+    }
+    public void ToggleCredits()
+    {
+        bool isActive = !CreditsPanel.activeSelf;
+        CreditsPanel.SetActive(isActive);
     }
     public void CloseGame()
     {
