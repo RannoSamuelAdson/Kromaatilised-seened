@@ -9,6 +9,9 @@ public class AudioManager : MonoBehaviour
 
     [Header("SFX")]
     public AudioClip[] buttonSounds;
+    public AudioClip[] DownloadSucessfulSounds;    
+    public AudioClip[] SuccessEndSounds;
+    public AudioClip[] FailureEndSounds;
 
     [Header("UI")]
     public Button[] buttons;
@@ -22,7 +25,7 @@ public class AudioManager : MonoBehaviour
         // Hook all buttons
         foreach (Button b in buttons)
         {
-            b.onClick.AddListener(PlayRandomButtonSound);
+            b.onClick.AddListener(() => PlayRandomSFX(buttonSounds));
         }
 
         volumeSlider.onValueChanged.AddListener(SetVolume);
@@ -31,17 +34,33 @@ public class AudioManager : MonoBehaviour
         SetVolume(volumeSlider.value);
     }
 
-    public void PlayRandomButtonSound()
+    public void PlayRandomSFX(AudioClip[] clips)
     {
         if (isMuted || buttonSounds.Length == 0) return;
 
-        int index = Random.Range(0, buttonSounds.Length);
-        sfxSource.PlayOneShot(buttonSounds[index]);
+        int index = Random.Range(0, clips.Length);
+        sfxSource.PlayOneShot(clips[index]);
+    }
+
+    public void PlaySucessfulDownloadSound()
+    {
+        PlayRandomSFX(DownloadSucessfulSounds);
+    }
+
+    public void PlayEndSucessSounds()
+    {
+        PlayRandomSFX(SuccessEndSounds);
+    }
+
+    public void PlayFailedEndSounds()
+    {
+        PlayRandomSFX(FailureEndSounds);
     }
 
     public void SetVolume(float value)
     {
         sfxSource.volume = isMuted ? 0f : value;
+        musicSource.volume = isMuted ? 0f : value;
     }
 
     public void SetMute(bool muted)
@@ -50,5 +69,10 @@ public class AudioManager : MonoBehaviour
 
         sfxSource.mute = muted;
         musicSource.mute = muted;
+
+        if (!muted)
+        {
+            SetVolume(volumeSlider.value);
+        }
     }
 }
