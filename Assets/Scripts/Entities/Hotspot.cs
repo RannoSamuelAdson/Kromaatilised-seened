@@ -1,20 +1,49 @@
+using Unity.Mathematics;
 using UnityEngine;
 
 public class Hotspot : MonoBehaviour
 {
+    public float WifiRange = 1.0f;
+    public float MoveSpeed = 1f;
 
-    [SerializeField]
-    float WifiRangeMultiplier = 1.0f;
+    Player player;
+    float moveSpeedCap = 1f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    int timeSpentInRange = 0;
+
+    int timer = 0;
+    Vector3 dir = Vector3.zero;
+    Vector3 newDir = Vector3.zero;
+
     void Start()
     {
-        
+        player = GameObject.FindWithTag("Player").GetComponent<Player>();
+        moveSpeedCap = MoveSpeed * 3f;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if (Vector3.Distance(transform.position, player.transform.position) < 5)
+        {
+            player.progress += (10 * Time.deltaTime);
+            timeSpentInRange++;
+        }
+
+        if (timer == 0)
+        {
+            newDir = (new Vector3(UnityEngine.Random.Range(-1f, 1f), 0, UnityEngine.Random.Range(-1f, 1f))).normalized;
+        }
+        dir = (0.995f * dir + 0.005f * newDir).normalized;
+        if (timeSpentInRange >= 1000)
+        {
+            dir = player.transform.position - this.transform.position;
+            dir.y = 0;
+            dir = -(dir.normalized);
+            MoveSpeed = math.min(moveSpeedCap, MoveSpeed + 0.1f);
+        }
+
+        transform.position += dir * MoveSpeed * Time.deltaTime;
+
+        timer = (timer + 1) % 500;
     }
 }

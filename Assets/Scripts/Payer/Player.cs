@@ -1,8 +1,12 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
-    public float MoveSpeed = 0.01f;
+    public float MoveSpeed = 1.0f;
+    public float progress = 0;
+    public TextMeshProUGUI progressText;
 
     void Start()
     {
@@ -13,7 +17,9 @@ public class Player : MonoBehaviour
     void Update()
     {
         Movement();
-        
+
+        progress = progress % 100;
+        progressText.text = progress.ToString();
     }
 
 
@@ -37,7 +43,6 @@ public class Player : MonoBehaviour
         {
             dir.x = -1;
         }
-
         GetComponent<Rigidbody>().MovePosition(transform.position + new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed);
     }
 

@@ -19,7 +19,7 @@ public class Police : MonoBehaviour
     {
         Vector3 DirToPlayer = (player.transform.position - this.transform.position).normalized;
 
-        transform.position += DirToPlayer * MoveSpeed;
+        transform.position += DirToPlayer * MoveSpeed * Time.deltaTime;
     }
 
 }
