@@ -44,7 +44,7 @@ public class Hotspot : MonoBehaviour
         //Raise player progress and time spent in range when player is in range
         if (Vector3.Distance(transform.position, player.transform.position) < WifiRange / 2)
         {
-            player.progress += (10 * Time.deltaTime);
+            player.progress += (100 * Time.deltaTime);
             timeSpentInRange += Time.deltaTime;
         }
 
