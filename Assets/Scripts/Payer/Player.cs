@@ -37,12 +37,17 @@ public class Player : MonoBehaviour
         {
             dir.x = -1;
         }
-        gameObject.transform.position += new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed;
+
+        GetComponent<Rigidbody>().MovePosition(transform.position + new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log(other);
+        if (other.gameObject.tag == "Police")
+        {
+            Debug.Log("Bonk!");  
+        }
+
     }
 
 

@@ -5,10 +5,8 @@ public class Police : MonoBehaviour
     [SerializeField]
     float MoveSpeed = 0.01f;
 
-
     Player player;
     
-
 
     void Start()
     {
@@ -16,7 +14,7 @@ public class Police : MonoBehaviour
         
     }
 
-    // Update is called once per frame
+    
     void Update()
     {
         Vector3 DirToPlayer = (player.transform.position - this.transform.position).normalized;
