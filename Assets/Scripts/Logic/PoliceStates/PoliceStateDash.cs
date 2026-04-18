@@ -15,7 +15,7 @@ public class PoliceStateDash : PoliceState
 
     Vector3 _dashDirection = Vector3.zero;
 
-    // Choose a random position and then rush towards the target.
+    // Run towards the player and then rest.
     public override void UpdateState(Player player, Police self)
     {
         
