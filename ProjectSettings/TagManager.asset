@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Police
   - Hotspot
+  - Wall
   layers:
   - Default
   - TransparentFX

@@ -4,11 +4,9 @@ using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
-
     public float MoveSpeed = 1.0f;
     public int progress = 0;
     public TextMeshProUGUI progressText;
-
 
     void Start()
     {
@@ -18,9 +16,17 @@ public class Player : MonoBehaviour
     
     void Update()
     {
-        // player input
+        Movement();
+        
+    }
+
+
+    // player input movement
+    void Movement()
+    {
         Vector2 dir = new Vector2();
-        if (Input.GetKey(KeyCode.W)) {
+        if (Input.GetKey(KeyCode.W))
+        {
             dir.y = 1;
         }
         if (Input.GetKey(KeyCode.S))
@@ -35,11 +41,19 @@ public class Player : MonoBehaviour
         {
             dir.x = -1;
         }
-        gameObject.transform.position += new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed * Time.deltaTime;
-        Debug.Log(dir);
-
+        GetComponent<Rigidbody>().MovePosition(transform.position + new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed);
         progress = progress % 1000;
         progressText.text = ((float)progress / 10f).ToString();
     }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "Police")
+        {
+            Debug.Log("Bonk!");  
+        }
+
+    }
+
 
 }
