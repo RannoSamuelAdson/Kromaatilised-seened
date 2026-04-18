@@ -40,4 +40,10 @@ public class Player : MonoBehaviour
         gameObject.transform.position += new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed;
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log(other);
+    }
+
+
 }
