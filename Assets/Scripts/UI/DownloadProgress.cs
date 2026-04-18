@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,6 +8,8 @@ public class DownloadProgress : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public Scrollbar bar;
     public TextMeshProUGUI percent;
+
+    public GameObject downloadedPopupPrefab;
 
     float maxProgress = 100f;
 
@@ -20,6 +23,13 @@ public class DownloadProgress : MonoBehaviour
     void Update()
     {
         bar.size = player.progress / maxProgress;
-        percent.text = player.progress.ToString() + "%";
+        percent.text = Math.Round(player.progress, 1).ToString() + "%";
+    }
+
+    public void GameDownloadedPopup()
+    {
+        GameObject newPopup = Instantiate(downloadedPopupPrefab, gameObject.transform.position, Quaternion.identity);
+        newPopup.SetActive(true);
+        Destroy(newPopup, 3);
     }
 }

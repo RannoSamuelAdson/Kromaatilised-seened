@@ -46,6 +46,7 @@ public class Player : MonoBehaviour
         {
             progress = 0;
             gamesDownloaded += 1;
+            GameObject.FindWithTag("DownloadCanvas").GetComponent<DownloadProgress>().GameDownloadedPopup();
         }
 
     }
