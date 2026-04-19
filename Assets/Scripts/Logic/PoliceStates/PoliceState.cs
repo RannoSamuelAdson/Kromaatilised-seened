@@ -4,6 +4,7 @@ using UnityEngine;
 
 public abstract class PoliceState
 {
+    public Animator animator;
 
     public float MoveSpeed = 1f;
 

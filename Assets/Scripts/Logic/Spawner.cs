@@ -20,12 +20,12 @@ public class Spawner : MonoBehaviour
     public void SpawnPolice(Police.PoliceType type)
     {
         Vector3 pos = Player.instance.transform.position;
-        pos = pos - new Vector3(Random.Range(0.5f, 1.1f), 0f, Random.Range(0.5f, 1.1f)) * 10f;
+        pos = pos - new Vector3(Random.Range(0.5f, 1.1f), 0f, Random.Range(0.5f, 1.1f)) * 9f;
         Transform policeHolder = GameObject.FindGameObjectWithTag("PoliceHolder").transform;
 
         GameObject newPolice = PolicePrefab.gameObject;
         newPolice.GetComponent<Police>().SetType(type);
-        newPolice.GetComponent<Police>().BaseMoveSpeed = 1f;
+        newPolice.GetComponent<Police>().BaseMoveSpeed = Random.Range(1f, 1.3f);
         Instantiate(newPolice, pos, new Quaternion(), policeHolder);
     }
     
@@ -38,8 +38,8 @@ public class Spawner : MonoBehaviour
         Transform hotspotHolder = GameObject.FindGameObjectWithTag("HotspotHolder").transform;
 
         GameObject newHotspot = HotspotPrefab.gameObject;
-        newHotspot.GetComponent<Hotspot>().MoveSpeed = 4f;
-        newHotspot.GetComponent<Hotspot>().WifiRange = Random.Range(5, 10);
+        newHotspot.GetComponent<Hotspot>().MoveSpeed = Random.Range(3f, 5f);
+        newHotspot.GetComponent<Hotspot>().WifiRange = Random.Range(5f, 10f);
 
         Instantiate(newHotspot, pos, new Quaternion(), hotspotHolder);
         

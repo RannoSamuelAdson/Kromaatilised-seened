@@ -46,7 +46,19 @@ public class PoliceStateDash : PoliceState
             }
         
         }
+        self.transform.rotation = Quaternion.LookRotation(_dashDirection);
 
+        if (isDashing)
+        {
+            animator.ResetTrigger("Stand");
+            animator.ResetTrigger("Walk");
+            animator.SetTrigger("Run");
+        } else
+        {
+            animator.ResetTrigger("Run");
+            animator.ResetTrigger("Walk");
+            animator.SetTrigger("Stand");
+        }
     }
 
     // TODO: Account for collisions?

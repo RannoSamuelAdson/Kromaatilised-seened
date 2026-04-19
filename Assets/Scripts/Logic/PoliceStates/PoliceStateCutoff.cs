@@ -14,6 +14,7 @@ public class PoliceStateCutoff : PoliceState
         {
             WalkDir = (player.transform.position - self.transform.position).normalized;
             self.transform.position += WalkDir * self.BaseMoveSpeed * Time.deltaTime;
+            self.transform.rotation = Quaternion.LookRotation(WalkDir);
             return;
         }
 
@@ -26,6 +27,11 @@ public class PoliceStateCutoff : PoliceState
 
         WalkDir = (betweenVector - self.transform.position).normalized;
         self.transform.position += WalkDir * self.BaseMoveSpeed * Time.deltaTime;
+        self.transform.rotation = Quaternion.LookRotation(WalkDir);
+
+        animator.ResetTrigger("Stand");
+        animator.ResetTrigger("Walk");
+        animator.SetTrigger("Run");
     }
 
 

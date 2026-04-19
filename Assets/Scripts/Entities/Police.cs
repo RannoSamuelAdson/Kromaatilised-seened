@@ -8,6 +8,8 @@ public class Police : MonoBehaviour
     
     public float BaseMoveSpeed = 1f;
 
+    public Animator animator;
+
     // Choose what kind of chase "AI" this uses
     public enum PoliceType {
         None = 0,
@@ -51,8 +53,8 @@ public class Police : MonoBehaviour
             _policeState = new PoliceStateDash();
         }
         _policeState.SetSpeed(BaseMoveSpeed);
+        _policeState.animator = animator;
         BaseMoveSpeed = BaseMoveSpeed * _policeState.MoveSpeed;
-
     }
 
     // Used for spawners to set type
