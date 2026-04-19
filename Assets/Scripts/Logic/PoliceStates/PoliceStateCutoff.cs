@@ -10,7 +10,7 @@ public class PoliceStateCutoff : PoliceState
     {
         Vector3 WalkDir = Vector3.zero;
         // When close enough, go straight at the player
-        if ((player.transform.position - self.transform.position).magnitude <= 1f)
+        if ((player.transform.position - self.transform.position).magnitude <= 2f)
         {
             WalkDir = (player.transform.position - self.transform.position).normalized;
             self.transform.position += WalkDir * self.BaseMoveSpeed * Time.deltaTime;
@@ -27,7 +27,7 @@ public class PoliceStateCutoff : PoliceState
 
         WalkDir = (betweenVector - self.transform.position).normalized;
         self.transform.position += WalkDir * self.BaseMoveSpeed * Time.deltaTime;
-        self.transform.rotation = Quaternion.LookRotation(WalkDir);
+        self.transform.rotation = Quaternion.RotateTowards(self.transform.rotation, player.transform.rotation, 1f);
 
         animator.ResetTrigger("Stand");
         animator.ResetTrigger("Walk");
