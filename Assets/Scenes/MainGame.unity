@@ -883,14 +883,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -175
       objectReference: {fileID: 0}
-    - target: {fileID: 7247224561444087223, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
-      propertyPath: Loop
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7247224561444087223, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
-      propertyPath: m_Resource
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 7980895615207826010, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -997,11 +989,11 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2124054355669925423, guid: 5922142c6eade45449eb25ccd4ed7ada, type: 3}
-      propertyPath: m_AnchorMax.y
+      propertyPath: m_AnchorMax.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6386637924810706440, guid: 5922142c6eade45449eb25ccd4ed7ada, type: 3}
-      propertyPath: m_Interactable
+    - target: {fileID: 2124054355669925423, guid: 5922142c6eade45449eb25ccd4ed7ada, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9157659916919804260, guid: 5922142c6eade45449eb25ccd4ed7ada, type: 3}
