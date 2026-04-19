@@ -7,7 +7,7 @@ public class CameraMover : MonoBehaviour
 
     private Vector3 startVector;
 
-    private void Start()
+    void Start()
     {
         startVector = transform.position;
         if (player == null) 

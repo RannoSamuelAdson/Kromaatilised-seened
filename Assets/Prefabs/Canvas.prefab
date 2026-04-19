@@ -1371,12 +1371,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 5dcbcc4f2e1fee6499fe5f81b23ebede, type: 3}
   - {fileID: 8300000, guid: f81113e548c61af4dbabfe39db6d4d10, type: 3}
   buttons:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 4227066777094415626}
+  - {fileID: 3146538503348706783}
+  - {fileID: 4269642778428607188}
+  - {fileID: 2295215749952513049}
+  - {fileID: 4475354123345815717}
+  - {fileID: 7654836514963392486}
+  - {fileID: 7407991785721298423}
   volumeSlider: {fileID: 1717606846395529838}
   muteToggle: {fileID: 3278525508669447108}
 --- !u!1 &1019594620612671535

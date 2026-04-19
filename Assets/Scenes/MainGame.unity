@@ -303,6 +303,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8388051003670690251, guid: 94cca6ffb243e3f4ab758986a534f1dc, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 2131496594}
+    - target: {fileID: 8388051003670690251, guid: 94cca6ffb243e3f4ab758986a534f1dc, type: 3}
       propertyPath: MoveSpeed
       value: 4
       objectReference: {fileID: 0}
@@ -1042,6 +1046,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00bda0b353278b0458008104a197b303, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
+  DownloadSpeed: 30
   WifiRange: 5
   MoveSpeed: 1
   WifiSphere: {fileID: 1391927212}
@@ -1176,6 +1181,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8388051003670690251, guid: 94cca6ffb243e3f4ab758986a534f1dc, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 2131496594}
+    - target: {fileID: 8388051003670690251, guid: 94cca6ffb243e3f4ab758986a534f1dc, type: 3}
       propertyPath: MoveSpeed
       value: 12
       objectReference: {fileID: 0}
@@ -1283,6 +1292,10 @@ PrefabInstance:
       propertyPath: type
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8388051003670690251, guid: 94cca6ffb243e3f4ab758986a534f1dc, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 2131496594}
     - target: {fileID: 8388051003670690251, guid: 94cca6ffb243e3f4ab758986a534f1dc, type: 3}
       propertyPath: MoveSpeed
       value: 3
@@ -1696,6 +1709,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00bda0b353278b0458008104a197b303, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
+  DownloadSpeed: 30
   WifiRange: 10
   MoveSpeed: 1
   WifiSphere: {fileID: 1552981055}
@@ -1778,9 +1792,9 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1360763031
+  m_SortingLayer: -1
+  m_SortingOrder: -50
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
