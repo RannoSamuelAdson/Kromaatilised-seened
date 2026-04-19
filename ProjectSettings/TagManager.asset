@@ -10,6 +10,8 @@ TagManager:
   - DownloadCanvas
   - EndContent
   - StartPanel
+  - PoliceHolder
+  - HotspotHolder
   layers:
   - Default
   - TransparentFX

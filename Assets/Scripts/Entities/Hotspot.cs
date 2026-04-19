@@ -48,8 +48,6 @@ public class Hotspot : MonoBehaviour
         animCurve.AddKey(1f, WifiRange);
         var sizeOverLife = _particleSystem.sizeOverLifetime;
         sizeOverLife.size = new ParticleSystem.MinMaxCurve(1f, animCurve);
-        
-
     }
 
     void Update()

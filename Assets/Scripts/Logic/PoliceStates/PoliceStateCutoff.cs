@@ -5,14 +5,12 @@ using UnityEngine;
 public class PoliceStateCutoff : PoliceState
 {
 
-    public float MoveSpeed = 5.0f;
-
     // Tries to cutoff the player, by walking between the player and the nearest Hotspot
     public override void UpdateState(Player player, Police self)
     {
         Vector3 WalkDir = Vector3.zero;
         // When close enough, go straight at the player
-        if ((player.transform.position - self.transform.position).magnitude <= 6f)
+        if ((player.transform.position - self.transform.position).magnitude <= 3f)
         {
             WalkDir = (player.transform.position - self.transform.position).normalized;
             self.transform.position += WalkDir * self.BaseMoveSpeed * Time.deltaTime;
@@ -33,6 +31,7 @@ public class PoliceStateCutoff : PoliceState
 
     private Vector3 getClosestHotspot(Hotspot[] HotspotObjects, Vector3 playerPos) 
     {
+        if (HotspotObjects.Length == 0) return playerPos;
         Vector3 closestHotspot = HotspotObjects[0].transform.position;
 
         Vector3 closestToPlayer = closestHotspot - playerPos;
@@ -46,6 +45,11 @@ public class PoliceStateCutoff : PoliceState
         }
 
         return closestHotspot;
+    }
+
+    public override void SetSpeed(float speed) 
+    {
+        MoveSpeed = speed * 6f;
     }
 
 }

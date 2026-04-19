@@ -1,10 +1,9 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PoliceStateDash : PoliceState
 {
-
-    public float MoveSpeed = 12f;
 
     float t = 0.0f;
     float DashTime = 600.0f;
@@ -54,6 +53,11 @@ public class PoliceStateDash : PoliceState
     void Dash(Police self) 
     {
         self.transform.position += _dashDirection * self.BaseMoveSpeed * Time.deltaTime;
+    }
+
+    public override void SetSpeed(float speed)
+    {
+        MoveSpeed = speed * 13f;
     }
 
 }

@@ -6,6 +6,8 @@ using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
+    static public Player instance;
+
     public float MoveSpeed = 1.0f;
     public float progress = 0;
     public int gamesDownloaded = 0;
@@ -13,6 +15,11 @@ public class Player : MonoBehaviour
     public GameObject FailurePanel;
     
     public List<string> games = new List<string>();
+
+    private void Start()
+    {
+        instance = this;
+    }
 
     void Update()
     {
