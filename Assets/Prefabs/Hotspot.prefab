@@ -136,8 +136,8 @@ MonoBehaviour:
   MoveSpeed: 1
   WifiSphere: {fileID: 6441411753949816100}
   type: 0
-  maxTimeSpentInRange: 3
-  maxTimeSpentInRange2: 5
+  maxTimeSpentInRange: 4
+  maxTimeSpentInRange2: 8
   pingObject: {fileID: 3944157558991511405}
   People:
   - {fileID: 1260787445486403743}
