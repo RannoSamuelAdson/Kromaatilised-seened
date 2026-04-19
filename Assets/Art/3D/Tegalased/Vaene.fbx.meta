@@ -22,7 +22,7 @@ ModelImporter:
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 1
+    animationCompression: 3
     animationRotationError: 0.5
     animationPositionError: 0.5
     animationScaleError: 0.5
@@ -83,7 +83,142 @@ ModelImporter:
   humanDescription:
     serializedVersion: 3
     human: []
-    skeleton: []
+    skeleton:
+    - name: Vaene(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Armature
+      parentName: Vaene(Clone)
+      position: {x: -0.03989184, y: 0.91423273, z: -0.00000001192093}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
+    - name: Keha
+      parentName: Armature
+      position: {x: 0.00039891875, y: 0.00059362885, z: -0.00092342263}
+      rotation: {x: 0.5, y: -0.5, z: -0.5, w: 0.5}
+      scale: {x: 1.0000001, y: 0.99999994, z: 1}
+    - name: "K\xE4si_1.L"
+      parentName: Keha
+      position: {x: 1.555433e-11, y: 0.0044777063, z: -0.002228104}
+      rotation: {x: 0.7071068, y: 0.0000000092228065, z: 0.70710677, w: 0}
+      scale: {x: 0.9999775, y: 0.99999696, z: 0.9999808}
+    - name: "K\xE4si_2.L"
+      parentName: "K\xE4si_1.L"
+      position: {x: -1.2107193e-10, y: 0.003329988, z: -3.7252902e-11}
+      rotation: {x: -0.0000000072759567, y: -0.000000029802322, z: 0.000000007275958, w: 1}
+      scale: {x: 1.0000018, y: 0.9999848, z: 1.0000143}
+    - name: "K\xE4si_2.L_end"
+      parentName: "K\xE4si_2.L"
+      position: {x: -0, y: 0.00309209, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Jalg_1.L
+      parentName: Keha
+      position: {x: -4.020429e-11, y: -0.00017238098, z: -0.0009469716}
+      rotation: {x: 0.70700544, y: 0.011975303, z: 0.7070054, w: -0.011975289}
+      scale: {x: 1.0000015, y: 1.0000013, z: 1.0000006}
+    - name: Jalg_2.L
+      parentName: Jalg_1.L
+      position: {x: 5.9837474e-10, y: 0.0037233925, z: -0.000010920339}
+      rotation: {x: -0.03386638, y: -2.4738256e-10, z: 0.000000007450581, w: 0.99942636}
+      scale: {x: 1.0000004, y: 1, z: 1.0000007}
+    - name: Jalg_2.L_end
+      parentName: Jalg_2.L
+      position: {x: -0, y: 0.0034011328, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: "K\xE4si_1.R"
+      parentName: Keha
+      position: {x: 3.59353e-10, y: 0.0044777063, z: 0.0022281043}
+      rotation: {x: 0.70710677, y: -0.000000008193833, z: 0.7071068, w: 0}
+      scale: {x: 0.99997455, y: 0.9999937, z: 0.9999811}
+    - name: "K\xE4si_2.R"
+      parentName: "K\xE4si_1.R"
+      position: {x: -7.21775e-11, y: 0.0033299883, z: 3.7252902e-11}
+      rotation: {x: 0.0000000032741845, y: 0.000000029802322, z: -0.0000000032741834, w: 1}
+      scale: {x: 1.000003, y: 0.99999243, z: 1.0000066}
+    - name: "K\xE4si_2.R_end"
+      parentName: "K\xE4si_2.R"
+      position: {x: -0, y: 0.00309209, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Jalg_1.R
+      parentName: Keha
+      position: {x: 4.258261e-11, y: -0.00017238098, z: 0.0009469718}
+      rotation: {x: 0.7070054, y: 0.011975279, z: 0.70700544, w: -0.011975288}
+      scale: {x: 1.0000017, y: 1.0000014, z: 1.0000007}
+    - name: Jalg_2.R
+      parentName: Jalg_1.R
+      position: {x: -1.9557773e-10, y: 0.0037233918, z: -0.000010920465}
+      rotation: {x: -0.03386645, y: 1.3096722e-10, z: -0.000000006519257, w: 0.99942636}
+      scale: {x: 0.9999999, y: 0.9999997, z: 1.0000002}
+    - name: Jalg_2.R_end
+      parentName: Jalg_2.R
+      position: {x: -0, y: 0.0034011328, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Bone
+      parentName: Keha
+      position: {x: -0.002755707, y: 0.004879871, z: -5.3678943e-11}
+      rotation: {x: 0.1705162, y: 0.6862395, z: -0.17051607, w: 0.68623894}
+      scale: {x: 1.0000002, y: 1.0000004, z: 1.0000004}
+    - name: Pea
+      parentName: Bone
+      position: {x: 3.958121e-11, y: 0.0028741215, z: -0.000115120296}
+      rotation: {x: -0.32543156, y: -0.6277696, z: 0.32543132, w: 0.62776923}
+      scale: {x: 1.0000004, y: 0.9999999, z: 1.0000002}
+    - name: Pea_end
+      parentName: Pea
+      position: {x: -0, y: 0.0020107157, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Jalg_IK_1.R
+      parentName: Armature
+      position: {x: -0.00094697153, y: -0.0021199142, z: -0.006669878}
+      rotation: {x: 7.1054274e-15, y: -1, z: -0, w: 0.00000019470721}
+      scale: {x: 1, y: 0.9999999, z: 0.9999999}
+    - name: Jalg_IK_1.R_end
+      parentName: Jalg_IK_1.R
+      position: {x: -0, y: 0.0023189823, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Jalg_IK_2.R
+      parentName: Armature
+      position: {x: -0.00094697176, y: -0.002485664, z: -0.0035715627}
+      rotation: {x: -0.00000011920929, y: -0, z: 1, w: 0}
+      scale: {x: 1, y: 0.9999999, z: 0.9999999}
+    - name: Jalg_IK_2.R_end
+      parentName: Jalg_IK_2.R
+      position: {x: -0, y: 0.0014720489, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Jalg_IK_1.L
+      parentName: Armature
+      position: {x: 0.00094697176, y: 0.0025394121, z: -0.0072931885}
+      rotation: {x: -7.1054274e-15, y: -1, z: -0, w: -0.00000019470721}
+      scale: {x: 1, y: 0.9999999, z: 0.9999999}
+    - name: Jalg_IK_1.L_end
+      parentName: Jalg_IK_1.L
+      position: {x: -0, y: 0.0023189823, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Jalg_IK_2.L
+      parentName: Armature
+      position: {x: 0.00094697176, y: -0.002485664, z: -0.0035715627}
+      rotation: {x: 0.00000011920929, y: -0, z: 1, w: 0}
+      scale: {x: 1, y: 0.9999999, z: 0.9999999}
+    - name: Jalg_IK_2.L_end
+      parentName: Jalg_IK_2.L
+      position: {x: -0, y: 0.0014720489, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: keha
+      parentName: Vaene(Clone)
+      position: {x: 0.5627051, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 100, y: 100, z: 100}
     armTwist: 0.5
     foreArmTwist: 0.5
     upperLegTwist: 0.5
@@ -94,13 +229,13 @@ ModelImporter:
     globalScale: 1
     rootMotionBoneName: 
     hasTranslationDoF: 0
-    hasExtraRoot: 0
+    hasExtraRoot: 1
     skeletonHasParents: 1
   lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
