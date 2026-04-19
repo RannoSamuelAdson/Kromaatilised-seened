@@ -45,6 +45,7 @@ public class Police : MonoBehaviour
         {
             _policeState = new PoliceStateDash();
         }
+
         BaseMoveSpeed = BaseMoveSpeed * _policeState.MoveSpeed;
 
     }

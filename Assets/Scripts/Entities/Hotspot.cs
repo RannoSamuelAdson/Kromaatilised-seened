@@ -4,6 +4,9 @@ using UnityEngine;
 public class Hotspot : MonoBehaviour
 {
 
+    [SerializeField]
+    float DownloadSpeed = 30f;
+
     ParticleSystem _particleSystem;
     public enum HotspotType
     {
@@ -38,13 +41,12 @@ public class Hotspot : MonoBehaviour
         moveSpeedCap = MoveSpeed * 6f;
         WifiSphere.transform.localScale = new Vector3(WifiRange, WifiRange, WifiRange);
 
-        
+        // Ping Effect
         _particleSystem = GetComponent<ParticleSystem>();
         var animCurve = new AnimationCurve();
         animCurve.AddKey(0f, 0f);
         animCurve.AddKey(1f, WifiRange);
         var sizeOverLife = _particleSystem.sizeOverLifetime;
-
         sizeOverLife.size = new ParticleSystem.MinMaxCurve(1f, animCurve);
         
 
@@ -57,7 +59,7 @@ public class Hotspot : MonoBehaviour
         //Raise player progress and time spent in range when player is in range
         if (Vector3.Distance(transform.position, player.transform.position) < WifiRange / 2)
         {
-            player.progress += (100 * Time.deltaTime);
+            player.progress += (DownloadSpeed * Time.deltaTime);
             timeSpentInRange += Time.deltaTime;
         }
 
