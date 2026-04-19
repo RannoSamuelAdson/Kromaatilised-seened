@@ -3,9 +3,7 @@ using UnityEngine;
 
 public class Hotspot : MonoBehaviour
 {
-
-    [SerializeField]
-    float DownloadSpeed = 30f;
+    public float DownloadSpeed = 30f;
 
     ParticleSystem _particleSystem;
     public enum HotspotType
