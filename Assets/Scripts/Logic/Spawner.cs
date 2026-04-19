@@ -1,11 +1,9 @@
+using TMPro;
 using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
-    [SerializeField]
-    GameObject PoliceObject;
-    [SerializeField]
-    GameObject HotspotObject;
+
     [SerializeField]
     Transform PoliceHolder;
     [SerializeField]
@@ -13,24 +11,22 @@ public class Spawner : MonoBehaviour
 
 
 
-    private void Start()
-    {
-        for (int i = 0; i < 5; i++) 
-        {
-            SpawnObject(new Vector3(i * 10f, 0f, i * 10f), true);
-        }
-    }
-
-
-    void SpawnObject(Vector3 TargetPosition, bool isPolice) 
+    void SpawnPolice(Vector3 TargetPosition, bool isPolice, Police.PoliceType type)
     {
         if (isPolice)
         {
-            Instantiate(PoliceObject, TargetPosition, new Quaternion(), PoliceHolder);
-        }
-        else 
-        {
-            Instantiate(HotspotObject, TargetPosition, new Quaternion(),HotspotHolder);
+            Police newPolice = new Police();
+            newPolice.SetType(type);
+            Instantiate(newPolice, TargetPosition, new Quaternion(), PoliceHolder);
         }
     }
+    
+
+    void SpawnHotspot(Vector3 TargetPosition)
+    {
+        
+        //Instantiate(HotspotObject, TargetPosition, new Quaternion(), HotspotHolder);
+        
+    }
 }
+
