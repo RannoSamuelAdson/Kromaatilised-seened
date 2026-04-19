@@ -3167,7 +3167,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4443326676265661065
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4945,9 +4945,9 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6611794254317014499}
   - {fileID: 222469345362873591}
   - {fileID: 174392011427282425}
+  - {fileID: 6611794254317014499}
   - {fileID: 5518247562028323227}
   - {fileID: 7111945758694064147}
   - {fileID: 3227690046860576046}
@@ -6571,7 +6571,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &222469345362873591
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8965,6 +8965,8 @@ MonoBehaviour:
   PirateTutorial: {fileID: 273119339011556437}
   FinalTutorial: {fileID: 1888858037018263620}
   Timer: {fileID: 2470530364962687113}
+  policeList: []
+  audioManager: {fileID: 0}
 --- !u!1 &7452617938933708044
 GameObject:
   m_ObjectHideFlags: 0
@@ -9878,6 +9880,8 @@ MonoBehaviour:
   PirateTutorial: {fileID: 0}
   FinalTutorial: {fileID: 0}
   Timer: {fileID: 0}
+  policeList: []
+  audioManager: {fileID: 0}
 --- !u!1 &8788002522687409163
 GameObject:
   m_ObjectHideFlags: 0

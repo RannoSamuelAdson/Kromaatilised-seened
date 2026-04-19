@@ -15,6 +15,7 @@ public class TutorialController : MonoBehaviour
     public Timer Timer;
     public Police[] policeList;
     private TutorialState state = TutorialState.Deactivated;
+    public AudioManager audioManager;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,6 +30,7 @@ public class TutorialController : MonoBehaviour
                 MoveTutorial.gameObject.SetActive(false);
                 PirateTutorial.gameObject.SetActive(true);
                 state = TutorialState.Pirate;
+                audioManager.PlayRandomSFX(audioManager.buttonSounds);
             }
         }
 
@@ -37,6 +39,7 @@ public class TutorialController : MonoBehaviour
     {
         MoveTutorial.SetActive(true);
         state = TutorialState.Move;
+        audioManager.PlayRandomSFX(audioManager.buttonSounds);
     }
     public void ActivateAvoidTutorial()
     {
@@ -44,6 +47,7 @@ public class TutorialController : MonoBehaviour
             PirateTutorial.SetActive(false);
             FinalTutorial.SetActive(true);
             Timer.timerActive = true;
+            audioManager.PlayRandomSFX(audioManager.buttonSounds);
         }
         foreach (Police police in policeList) police.gameObject.SetActive(true);
     }

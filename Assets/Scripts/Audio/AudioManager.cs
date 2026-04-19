@@ -65,7 +65,7 @@ public class AudioManager : MonoBehaviour
 
     public void SetVolume(float value)
     {
-        sfxSource.volume = isMuted ? 0f : value;
+        //sfxSource.volume = isMuted ? 0f : value;
         musicSource.volume = isMuted ? 0f : value;
     }
 
