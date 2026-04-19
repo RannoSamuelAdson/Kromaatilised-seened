@@ -1167,11 +1167,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: gameTimer
-      value: 90
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: initialTime
-      value: 90
+      value: 60
       objectReference: {fileID: 0}
     - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: audioManager
@@ -2120,6 +2120,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
   PolicePrefab: {fileID: 8388051003670690251, guid: 94cca6ffb243e3f4ab758986a534f1dc, type: 3}
   HotspotPrefab: {fileID: 5060418524757053487, guid: cac372588bd2814488cff9fa47676a77, type: 3}
+  StationaryHotspotPrefab: {fileID: 5060418524757053487, guid: 44f9a6fadc79c1a4bac55237dd9b7b6b, type: 3}
 --- !u!4 &392217012
 Transform:
   m_ObjectHideFlags: 0
@@ -5161,7 +5162,7 @@ GameObject:
   - component: {fileID: 1596022845}
   m_Layer: 0
   m_Name: StationaryHotsspots
-  m_TagString: Untagged
+  m_TagString: HotspotHolderStationary
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

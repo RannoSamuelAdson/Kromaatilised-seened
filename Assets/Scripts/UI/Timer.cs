@@ -33,6 +33,8 @@ public class Timer : MonoBehaviour
     private float nextHotspotSpawnTime = 0f;
     private float averageHotspotSpawnTime = 5f;
 
+    bool stationaryHotspotExists = false;
+
     private void Start()
     {
         gameTimer = initialTime;
@@ -76,6 +78,7 @@ public class Timer : MonoBehaviour
 
             PoliceSpawning();
             HotspotSpawning();
+            //StationaryHotspotSpawning();
         }
     }
 
@@ -113,5 +116,12 @@ public class Timer : MonoBehaviour
     }
 
 
-
+    void StationaryHotspotSpawning()
+    {
+        if (gameTimer < initialTime / 2 && !stationaryHotspotExists)
+        {
+            Spawner.instance.SpawnStationaryHotspot();
+            stationaryHotspotExists = true;
+        }
+    }
 }
