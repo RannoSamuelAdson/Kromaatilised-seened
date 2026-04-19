@@ -16,6 +16,10 @@ public class Player : MonoBehaviour
     
     public List<string> games = new List<string>();
 
+    public Animator animator;
+
+    Vector3 direction = Vector3.zero;
+
     private void Start()
     {
         instance = this;
@@ -48,7 +52,20 @@ public class Player : MonoBehaviour
         {
             dir.x = -1;
         }
-        GetComponent<Rigidbody>().MovePosition(transform.position + new Vector3(dir.x, 0.0f, dir.y) * MoveSpeed);
+        Vector3 dirVector = new Vector3(dir.x, 0.0f, dir.y);
+        if (dirVector != Vector3.zero)
+        {
+            direction = dirVector;
+            animator.ResetTrigger("Walk1");
+            animator.SetTrigger("Walk2");
+        }
+        else
+        {
+            animator.ResetTrigger("Walk2");
+            animator.SetTrigger("Walk1");
+        }
+        GetComponent<Rigidbody>().MovePosition(transform.position + dirVector * MoveSpeed);
+        GetComponent<Rigidbody>().MoveRotation(Quaternion.LookRotation(direction));
     }
 
 
