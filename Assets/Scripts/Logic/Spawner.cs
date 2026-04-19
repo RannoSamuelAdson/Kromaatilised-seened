@@ -20,7 +20,7 @@ public class Spawner : MonoBehaviour
     public void SpawnPolice(Police.PoliceType type)
     {
         Vector3 pos = Player.instance.transform.position;
-        pos = pos - new Vector3(Random.Range(0.5f, 1.1f), 0f, Random.Range(0.5f, 1.1f)) * 10f;
+        pos = pos - new Vector3(Random.Range(0.5f, 1.1f), 0f, Random.Range(0.5f, 1.1f)) * 9f;
         Transform policeHolder = GameObject.FindGameObjectWithTag("PoliceHolder").transform;
 
         GameObject newPolice = PolicePrefab.gameObject;

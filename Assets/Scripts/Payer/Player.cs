@@ -25,17 +25,20 @@ public class Player : MonoBehaviour
         instance = this;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         Movement();
         UpdateProgress();
     }
 
 
+
+
     // player input movement
     void Movement()
     {
         Vector2 dir = new Vector2();
+        dir = Vector2.zero;
         if (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow))
         {
             dir.y = 1;
@@ -64,7 +67,19 @@ public class Player : MonoBehaviour
             animator.ResetTrigger("Walk2");
             animator.SetTrigger("Walk1");
         }
-        GetComponent<Rigidbody>().MovePosition(transform.position + dirVector * MoveSpeed);
+        //transform.position += dirVector.normalized * MoveSpeed * Time.deltaTime;
+
+        if (dir == Vector2.zero)
+        {
+            GetComponent<Rigidbody>().linearDamping = 1000f;
+        }
+        else
+        {
+            GetComponent<Rigidbody>().linearDamping = 0f;
+        }
+
+        GetComponent<Rigidbody>().linearVelocity = direction * MoveSpeed * Time.fixedDeltaTime;
+
         GetComponent<Rigidbody>().MoveRotation(Quaternion.LookRotation(direction));
     }
 

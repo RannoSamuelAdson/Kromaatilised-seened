@@ -31,7 +31,7 @@ public class Timer : MonoBehaviour
 
     // Every X secounds, spawn moving hotspot
     private float nextHotspotSpawnTime = 0f;
-    private float averageHotspotSpawnTime = 7f;
+    private float averageHotspotSpawnTime = 5f;
 
     private void Start()
     {
