@@ -9,6 +9,7 @@ TagManager:
   - Wall
   - DownloadCanvas
   - EndContent
+  - StartPanel
   layers:
   - Default
   - TransparentFX
