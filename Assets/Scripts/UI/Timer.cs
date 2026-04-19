@@ -21,7 +21,7 @@ public class Timer : MonoBehaviour
 
     public float initialTime;
     public float gameTimer;
-    bool timerActive = true;
+    public bool timerActive = true;
     private GameState gameState;
     public AudioManager audioManager;
 
