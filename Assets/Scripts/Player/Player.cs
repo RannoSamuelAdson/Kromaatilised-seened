@@ -55,6 +55,7 @@ public class Player : MonoBehaviour
         {
             dir.x = -1;
         }
+        dir = dir.normalized;
         Vector3 dirVector = new Vector3(dir.x, 0.0f, dir.y);
         if (dirVector != Vector3.zero)
         {

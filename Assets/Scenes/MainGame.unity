@@ -1167,11 +1167,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: gameTimer
-      value: 30
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: initialTime
-      value: 60
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: audioManager
@@ -3816,7 +3816,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7894216613759014221, guid: 4c0ecb17c4ab62549b6e68fc846c50eb, type: 3}
       propertyPath: MoveSpeed
-      value: 400
+      value: 450
       objectReference: {fileID: 0}
     - target: {fileID: 7894216613759014221, guid: 4c0ecb17c4ab62549b6e68fc846c50eb, type: 3}
       propertyPath: FailurePanel

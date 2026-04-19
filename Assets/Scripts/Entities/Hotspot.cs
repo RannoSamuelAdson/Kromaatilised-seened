@@ -69,6 +69,8 @@ public class Hotspot : MonoBehaviour
         //instance.transform.localPosition = Vector3.zero;
         //instance.transform.localRotation = Quaternion.identity;
     }
+
+
     void Update()
     {
         timer += Time.deltaTime; //This counts down in seconds!!!!!!!!

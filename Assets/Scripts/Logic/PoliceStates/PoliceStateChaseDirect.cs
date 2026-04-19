@@ -20,6 +20,6 @@ public class PoliceStateChaseDirect : PoliceState
 
     public override void SetSpeed(float speed)
     {
-        MoveSpeed = speed * 5f;
+        MoveSpeed = speed * 4.5f;
     }
 }

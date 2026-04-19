@@ -3,6 +3,9 @@ using UnityEngine.UI;
 
 public class AudioManager : MonoBehaviour
 {
+
+    static public AudioManager instance;
+
     [Header("Audio Sources")]
     public AudioSource sfxSource;
     public AudioSource musicSource;
@@ -32,6 +35,9 @@ public class AudioManager : MonoBehaviour
         muteToggle.onValueChanged.AddListener(SetMute);
 
         SetVolume(volumeSlider.value);
+
+        instance = this;
+
     }
 
     public void PlayRandomSFX(AudioClip[] clips)
