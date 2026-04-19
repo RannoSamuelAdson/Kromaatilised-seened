@@ -128,14 +128,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00bda0b353278b0458008104a197b303, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
-  DownloadSpeed: 30
+  DownloadSpeed: 50
   WifiRange: 10
   MoveSpeed: 1
   WifiSphere: {fileID: 6441411753949816100}
   type: 1
-  maxTimeSpentInRange: 7
-  maxTimeSpentInRange2: 7
+  maxTimeSpentInRange: 5
+  maxTimeSpentInRange2: 5
   pingObject: {fileID: 3944157558991511405}
+  People: []
+  animators: []
 --- !u!1 &3944157558991511405
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,6 +11,7 @@ public class Spawner : MonoBehaviour
     [SerializeField]
     public Police PolicePrefab;
     public Hotspot HotspotPrefab;
+    public Hotspot StationaryHotspotPrefab;
 
     private void Start()
     {
@@ -46,7 +47,16 @@ public class Spawner : MonoBehaviour
         
     }
 
+    public void SpawnStationaryHotspot()
+    {
+        Vector3 pos = Player.instance.transform.position;
+        pos = pos - new Vector3(Random.Range(0.5f, 1.1f), 0f, Random.Range(0.5f, 1.1f)) * 10f;
 
+        Transform hotspotHolder = GameObject.FindGameObjectWithTag("HotspotHolderStationary").transform;
+
+        GameObject newHotspot = HotspotPrefab.gameObject;
+        Instantiate(newHotspot, pos, new Quaternion(), hotspotHolder);
+    }
 
 
 }
