@@ -3811,12 +3811,16 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6759636071445917737, guid: 4c0ecb17c4ab62549b6e68fc846c50eb, type: 3}
+      propertyPath: m_AngularDamping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6759636071445917737, guid: 4c0ecb17c4ab62549b6e68fc846c50eb, type: 3}
       propertyPath: m_CollisionDetection
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7894216613759014221, guid: 4c0ecb17c4ab62549b6e68fc846c50eb, type: 3}
       propertyPath: MoveSpeed
-      value: 400
+      value: 450
       objectReference: {fileID: 0}
     - target: {fileID: 7894216613759014221, guid: 4c0ecb17c4ab62549b6e68fc846c50eb, type: 3}
       propertyPath: FailurePanel
