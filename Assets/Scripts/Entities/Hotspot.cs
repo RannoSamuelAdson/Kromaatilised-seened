@@ -21,6 +21,8 @@ public class Hotspot : MonoBehaviour
     public int maxTimeSpentInRange = 3;
     public int maxTimeSpentInRange2 = 8;
 
+    public GameObject pingObject;
+
     Player player;
     float moveSpeedCap = 1f;
 
@@ -30,6 +32,8 @@ public class Hotspot : MonoBehaviour
     
     Vector3 dir = Vector3.zero;
     Vector3 newDir = Vector3.zero;
+
+    public GameObject[] People;
 
     void Start()
     {
@@ -41,6 +45,7 @@ public class Hotspot : MonoBehaviour
         moveSpeedCap = MoveSpeed * 6f;
         WifiSphere.transform.localScale = new Vector3(WifiRange, WifiRange, WifiRange);
 
+        /*
         // Ping Effect
         _particleSystem = GetComponent<ParticleSystem>();
         var animCurve = new AnimationCurve();
@@ -48,8 +53,23 @@ public class Hotspot : MonoBehaviour
         animCurve.AddKey(1f, WifiRange);
         var sizeOverLife = _particleSystem.sizeOverLifetime;
         sizeOverLife.size = new ParticleSystem.MinMaxCurve(1f, animCurve);
+        */
+        SpawnRandomPrefab();
     }
+    void SpawnRandomPrefab()
+    {
+        if (People == null || People.Length == 0)
+            return;
 
+        int index = UnityEngine.Random.Range(0, People.Length);
+        GameObject prefab = People[index];
+
+        prefab.SetActive(true);
+
+        // Optional: reset local position/rotation
+        //instance.transform.localPosition = Vector3.zero;
+        //instance.transform.localRotation = Quaternion.identity;
+    }
     void Update()
     {
         timer += Time.deltaTime; //This counts down in seconds!!!!!!!!
@@ -60,6 +80,9 @@ public class Hotspot : MonoBehaviour
             player.progress += (DownloadSpeed * Time.deltaTime);
             timeSpentInRange += Time.deltaTime;
         }
+
+        float pingRange = WifiRange / 2f - WifiRange / 5f;
+        pingObject.transform.localScale = new Vector3(pingRange, pingRange, pingRange);
 
         switch (type)
         {
