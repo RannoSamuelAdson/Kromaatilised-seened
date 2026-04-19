@@ -39,7 +39,7 @@ public class Spawner : MonoBehaviour
 
         GameObject newHotspot = HotspotPrefab.gameObject;
         newHotspot.GetComponent<Hotspot>().MoveSpeed = 4f;
-        newHotspot.GetComponent<Hotspot>().WifiRange = 5f;
+        newHotspot.GetComponent<Hotspot>().WifiRange = Random.Range(5, 10);
 
         Instantiate(newHotspot, pos, new Quaternion(), hotspotHolder);
         

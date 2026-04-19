@@ -12,6 +12,7 @@ TagManager:
   - StartPanel
   - PoliceHolder
   - HotspotHolder
+  - PingParticle
   layers:
   - Default
   - TransparentFX
