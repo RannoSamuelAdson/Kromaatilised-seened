@@ -1167,11 +1167,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: gameTimer
-      value: 60
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: initialTime
-      value: 60
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 2470530364962687113, guid: 6d95a68ff9789034fad3cb6a0d53feca, type: 3}
       propertyPath: audioManager
@@ -4171,7 +4171,7 @@ Transform:
   m_GameObject: {fileID: 1205051912}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0, z: 0, w: 0.8660254}
-  m_LocalPosition: {x: 0, y: 17, z: -9}
+  m_LocalPosition: {x: 0, y: 14, z: -9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
