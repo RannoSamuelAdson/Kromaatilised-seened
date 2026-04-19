@@ -10,7 +10,7 @@ public class PoliceStateCutoff : PoliceState
     {
         Vector3 WalkDir = Vector3.zero;
         // When close enough, go straight at the player
-        if ((player.transform.position - self.transform.position).magnitude <= 6f)
+        if ((player.transform.position - self.transform.position).magnitude <= 3f)
         {
             WalkDir = (player.transform.position - self.transform.position).normalized;
             self.transform.position += WalkDir * self.BaseMoveSpeed * Time.deltaTime;
