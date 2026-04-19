@@ -11,6 +11,11 @@ public class PoliceStateChaseDirect : PoliceState
 
         Vector3 WalkDir = VecToPlayer.normalized;
         self.transform.position += WalkDir * self.BaseMoveSpeed * Time.deltaTime;
+        self.transform.rotation = Quaternion.LookRotation(WalkDir);
+
+        animator.ResetTrigger("Stand");
+        animator.ResetTrigger("Walk");
+        animator.SetTrigger("Run");
     }
 
     public override void SetSpeed(float speed)
