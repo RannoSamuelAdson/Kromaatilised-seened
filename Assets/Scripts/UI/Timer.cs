@@ -1,4 +1,6 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 public enum GameState
@@ -22,6 +24,24 @@ public class Timer : MonoBehaviour
     bool timerActive = true;
     private GameState gameState;
     public AudioManager audioManager;
+
+    // What type of police will be spawned, in order.
+    private Queue<Police.PoliceType> nextPolice = new Queue<Police.PoliceType>();
+    private float nextPoliceSpawnTime = 0f;
+
+    // Every X secounds, spawn moving hotspot
+    private float nextHotspotSpawnTime = 0f;
+    private float averageHotspotSpawnTime = 7f;
+
+    private void Start()
+    {
+        gameTimer = initialTime;
+        nextPoliceSpawnTime = initialTime - (initialTime * 0.1f);
+        nextHotspotSpawnTime += initialTime - 2f;
+        nextPolice.Enqueue(Police.PoliceType.Chase);
+        nextPolice.Enqueue(Police.PoliceType.Cutoff);
+        nextPolice.Enqueue(Police.PoliceType.Dash);
+    }
 
 
     public void ActivateSuccessEndPanel()
@@ -53,6 +73,9 @@ public class Timer : MonoBehaviour
                 gameTimer = initialTime + 1f;
                 timerActive = false;
             }
+
+            PoliceSpawning();
+            HotspotSpawning();
         }
     }
 
@@ -64,4 +87,31 @@ public class Timer : MonoBehaviour
 
         timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
     }
+
+    void PoliceSpawning()
+    {
+        if (nextPolice.Count == 0) return;
+        if (gameTimer < nextPoliceSpawnTime)
+        {
+            nextPoliceSpawnTime -= initialTime * 0.2f;
+
+
+            var nextType = nextPolice.Dequeue();
+           
+            Spawner.instance.SpawnPolice(nextType);
+        }
+        
+    }
+
+    void HotspotSpawning()
+    {
+        if (gameTimer < nextHotspotSpawnTime) {
+            nextHotspotSpawnTime -= averageHotspotSpawnTime;
+
+            Spawner.instance.SpawnMovingHotspot();
+        }
+    }
+
+
+
 }

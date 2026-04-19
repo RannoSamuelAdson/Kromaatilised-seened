@@ -1,32 +1,52 @@
 using TMPro;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 public class Spawner : MonoBehaviour
 {
 
+    // Singleton
+    static public Spawner instance;
+
     [SerializeField]
-    Transform PoliceHolder;
-    [SerializeField]
-    Transform HotspotHolder;
+    public Police PolicePrefab;
+    public Hotspot HotspotPrefab;
 
-
-
-    void SpawnPolice(Vector3 TargetPosition, bool isPolice, Police.PoliceType type)
+    private void Start()
     {
-        if (isPolice)
-        {
-            Police newPolice = new Police();
-            newPolice.SetType(type);
-            Instantiate(newPolice, TargetPosition, new Quaternion(), PoliceHolder);
-        }
+        instance = this;
+    }
+
+    public void SpawnPolice(Police.PoliceType type)
+    {
+        Vector3 pos = Player.instance.transform.position;
+        pos = pos - new Vector3(Random.Range(0.5f, 1.1f), 0f, Random.Range(0.5f, 1.1f)) * 10f;
+        Transform policeHolder = GameObject.FindGameObjectWithTag("PoliceHolder").transform;
+
+        GameObject newPolice = PolicePrefab.gameObject;
+        newPolice.GetComponent<Police>().SetType(type);
+        newPolice.GetComponent<Police>().BaseMoveSpeed = 1f;
+        Instantiate(newPolice, pos, new Quaternion(), policeHolder);
     }
     
 
-    void SpawnHotspot(Vector3 TargetPosition)
+    public void SpawnMovingHotspot()
     {
-        
-        //Instantiate(HotspotObject, TargetPosition, new Quaternion(), HotspotHolder);
+        Vector3 pos = Player.instance.transform.position;
+        pos = pos - new Vector3(Random.Range(0.5f, 1.1f), 0f, Random.Range(0.5f, 1.1f)) * 10f;
+
+        Transform hotspotHolder = GameObject.FindGameObjectWithTag("HotspotHolder").transform;
+
+        GameObject newHotspot = HotspotPrefab.gameObject;
+        newHotspot.GetComponent<Hotspot>().MoveSpeed = 4f;
+        newHotspot.GetComponent<Hotspot>().WifiRange = 5f;
+
+        Instantiate(newHotspot, pos, new Quaternion(), hotspotHolder);
         
     }
+
+
+
+
 }
 

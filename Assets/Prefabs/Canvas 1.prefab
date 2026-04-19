@@ -288,11 +288,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   timerText: {fileID: 9057014666841941664}
-  EndPanel: {fileID: 3119211820632072382}
+  SuccessEndPanel: {fileID: 0}
   initialTime: 70
   gameTimer: 25
-  warningTime: 15
-  blinkSpeed: 5
+  audioManager: {fileID: 0}
 --- !u!1 &278484139841951371
 GameObject:
   m_ObjectHideFlags: 0

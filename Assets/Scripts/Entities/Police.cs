@@ -31,6 +31,11 @@ public class Police : MonoBehaviour
             player = GameObject.FindWithTag("Player").GetComponent<Player>();
         }
 
+        if (BaseMoveSpeed <= 0f)
+        {
+            BaseMoveSpeed = 1f;
+        }
+
         if (type == PoliceType.None) { return; }
 
         if (type == PoliceType.Chase)
@@ -45,7 +50,7 @@ public class Police : MonoBehaviour
         {
             _policeState = new PoliceStateDash();
         }
-
+        _policeState.SetSpeed(BaseMoveSpeed);
         BaseMoveSpeed = BaseMoveSpeed * _policeState.MoveSpeed;
 
     }

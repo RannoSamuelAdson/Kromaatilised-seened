@@ -4,8 +4,6 @@ using UnityEngine;
 public class PoliceStateChaseDirect : PoliceState
 {
 
-    public float MoveSpeed = 4f;
-
     // Does not care, only directly chases the player
     public override void UpdateState(Player player, Police self)
     {
@@ -13,5 +11,10 @@ public class PoliceStateChaseDirect : PoliceState
 
         Vector3 WalkDir = VecToPlayer.normalized;
         self.transform.position += WalkDir * self.BaseMoveSpeed * Time.deltaTime;
+    }
+
+    public override void SetSpeed(float speed)
+    {
+        MoveSpeed = speed * 5f;
     }
 }
