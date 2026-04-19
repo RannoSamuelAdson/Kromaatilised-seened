@@ -10,6 +10,7 @@ public class DownloadProgress : MonoBehaviour
     public TextMeshProUGUI percent;
 
     public GameObject downloadedPopupPrefab;
+    public TutorialController tutorialController;
 
     float maxProgress = 100f;
 
@@ -31,5 +32,7 @@ public class DownloadProgress : MonoBehaviour
         GameObject newPopup = Instantiate(downloadedPopupPrefab, gameObject.transform.position, Quaternion.identity);
         newPopup.SetActive(true);
         Destroy(newPopup, 3);
+        tutorialController.ActivateAvoidTutorial();
+        
     }
 }
