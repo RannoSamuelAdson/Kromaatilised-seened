@@ -34,6 +34,9 @@ public class DownloadedPopup : MonoBehaviour
         if (internalTimer > 2)
         {
             textObject.alpha -= Time.deltaTime;
+            Color c = ImageShower.color;
+            c.a -= Time.deltaTime;
+            ImageShower.color = c;
         }
     }
 }
