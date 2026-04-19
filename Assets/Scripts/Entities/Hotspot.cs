@@ -34,6 +34,7 @@ public class Hotspot : MonoBehaviour
     Vector3 newDir = Vector3.zero;
 
     public GameObject[] People;
+    public Animator[] animators;
 
     void Start()
     {
@@ -120,6 +121,10 @@ public class Hotspot : MonoBehaviour
         {
             finalState = true;
             MoveSpeed = math.min(moveSpeedCap * 1.2f, MoveSpeed + 2 * Time.deltaTime);
+            foreach (Animator animator in animators)
+            {
+                animator.SetTrigger("Run");
+            }
         }
 
         // ✅ ROTATE TOWARDS MOVEMENT
