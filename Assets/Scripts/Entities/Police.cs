@@ -55,6 +55,7 @@ public class Police : MonoBehaviour
         _policeState.SetSpeed(BaseMoveSpeed);
         _policeState.animator = animator;
         BaseMoveSpeed = BaseMoveSpeed * _policeState.MoveSpeed;
+
     }
 
     // Used for spawners to set type

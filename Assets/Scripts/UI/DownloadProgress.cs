@@ -11,6 +11,7 @@ public class DownloadProgress : MonoBehaviour
 
     public GameObject downloadedPopupPrefab;
     public TutorialController tutorialController;
+    public AudioManager audioManager;
 
     float maxProgress = 100f;
 
@@ -33,6 +34,7 @@ public class DownloadProgress : MonoBehaviour
         newPopup.SetActive(true);
         Destroy(newPopup, 3);
         tutorialController.ActivateAvoidTutorial();
+        AudioManager.instance.PlaySucessfulDownloadSound();
         
     }
 }

@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DownloadedPopup
   textures:
-  - {fileID: 2800000, guid: 441542ba5346a634a83b0610e68f27bc, type: 3}
+  - {fileID: 2800000, guid: dabe71c3dafcdc34ebe7bbcf8f1d5b54, type: 3}
   - {fileID: 2800000, guid: c0218cc49b8525146b64e83bd01985cc, type: 3}
   - {fileID: 2800000, guid: d05f6f2d8653ed748a77940c50e99097, type: 3}
   - {fileID: 2800000, guid: e7a83393e00c4f14db032444e8b68cc5, type: 3}
