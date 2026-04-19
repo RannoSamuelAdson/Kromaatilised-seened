@@ -99,6 +99,13 @@ public class Hotspot : MonoBehaviour
             MoveSpeed = math.min(moveSpeedCap * 1.2f, MoveSpeed + 2 * Time.deltaTime);
         }
 
+        // ✅ ROTATE TOWARDS MOVEMENT
+        if (dir != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(dir);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 5f * Time.deltaTime);
+        }
+
         transform.position += dir * MoveSpeed * Time.deltaTime;
     }
 
