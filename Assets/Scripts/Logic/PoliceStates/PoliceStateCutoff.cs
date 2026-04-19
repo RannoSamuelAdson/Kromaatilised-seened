@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class PoliceStateCutoff : PoliceState
 {
+
+    public float MoveSpeed = 5.0f;
+
     // Tries to cutoff the player, by walking between the player and the nearest Hotspot
     public override void UpdateState(Player player, Police self)
     {
@@ -12,7 +15,7 @@ public class PoliceStateCutoff : PoliceState
         if ((player.transform.position - self.transform.position).magnitude <= 6f)
         {
             WalkDir = (player.transform.position - self.transform.position).normalized;
-            self.transform.position += WalkDir * self.MoveSpeed * Time.deltaTime;
+            self.transform.position += WalkDir * self.BaseMoveSpeed * Time.deltaTime;
             return;
         }
 
@@ -24,7 +27,7 @@ public class PoliceStateCutoff : PoliceState
         Vector3 betweenVector = NearestPos - (NearestPos - player.transform.position) * 0.5f;
 
         WalkDir = (betweenVector - self.transform.position).normalized;
-        self.transform.position += WalkDir * self.MoveSpeed * Time.deltaTime;
+        self.transform.position += WalkDir * self.BaseMoveSpeed * Time.deltaTime;
     }
 
 

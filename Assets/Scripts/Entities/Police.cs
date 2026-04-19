@@ -5,11 +5,11 @@ using UnityEngine;
 
 public class Police : MonoBehaviour
 {
-    [SerializeField]
-    public float MoveSpeed = 0.01f;
+    
+    public float BaseMoveSpeed = 1f;
 
     // Choose what kind of chase "AI" this uses
-    enum PoliceType {
+    public enum PoliceType {
         None = 0,
         Chase = 1,
         Cutoff = 2,
@@ -17,7 +17,7 @@ public class Police : MonoBehaviour
     }
 
     [SerializeField]
-    PoliceType type = PoliceType.None;
+    public PoliceType type = PoliceType.None;
 
     PoliceState _policeState;
 
@@ -27,7 +27,11 @@ public class Police : MonoBehaviour
 
     void Start()
     {
-        player = GameObject.FindWithTag("Player").GetComponent<Player>();
+        if (player == null) {
+            player = GameObject.FindWithTag("Player").GetComponent<Player>();
+        }
+
+        if (type == PoliceType.None) { return; }
 
         if (type == PoliceType.Chase)
         {
@@ -41,9 +45,15 @@ public class Police : MonoBehaviour
         {
             _policeState = new PoliceStateDash();
         }
+        BaseMoveSpeed = BaseMoveSpeed * _policeState.MoveSpeed;
 
     }
 
+    // Used for spawners to set type
+    public void SetType(PoliceType newType) 
+    {
+        type = newType;
+    }
     
     void Update()
     {

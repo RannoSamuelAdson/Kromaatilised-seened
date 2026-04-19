@@ -4,6 +4,8 @@ using UnityEngine;
 public class PoliceStateDash : PoliceState
 {
 
+    public float MoveSpeed = 12f;
+
     float t = 0.0f;
     float DashTime = 600.0f;
     float DashRecoveryTime = 1200.0f;
@@ -51,7 +53,7 @@ public class PoliceStateDash : PoliceState
     // TODO: Account for collisions?
     void Dash(Police self) 
     {
-        self.transform.position += _dashDirection * self.MoveSpeed * Time.deltaTime;
+        self.transform.position += _dashDirection * self.BaseMoveSpeed * Time.deltaTime;
     }
 
 }
